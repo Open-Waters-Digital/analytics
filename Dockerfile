@@ -14,7 +14,7 @@
 # =============================================================================
 
 ARG NODE_VERSION=22.22.3
-ARG PNPM_VERSION=11.5.2
+ARG PNPM_VERSION=11.29.0
 
 FROM node:${NODE_VERSION}-slim AS base
 ARG PNPM_VERSION
@@ -33,9 +33,14 @@ FROM base AS deps
 # Declared in this stage only. Railway has no BuildKit secret mounts and passes
 # service variables as build arguments, which a stage's history records, so the
 # token stays in the stage that installs and the runtime stage never sees it.
+# pnpm 11 only expands ${NODE_AUTH_TOKEN} from a user-level config, so the auth
+# line goes in /root/.npmrc for the install and is removed in the same step. The
+# file holds the variable reference, never the token itself.
 ARG NODE_AUTH_TOKEN
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
-RUN pnpm install --frozen-lockfile
+RUN echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' > /root/.npmrc \
+ && pnpm install --frozen-lockfile \
+ && rm /root/.npmrc
 
 # -----------------------------------------------------------------------------
 # Build. There are no NEXT_PUBLIC_* values yet; when one is added it must be a
