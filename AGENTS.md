@@ -304,7 +304,7 @@ Locked. Revisit only if a dependency changes.
 │   └── jobs/              nightly-snapshot.ts: the cron service's command
 ├── drizzle/               Generated migrations. Reviewed, committed, never edited
 ├── compose.yaml           Local Postgres on port 5433 (luxury-gardens uses 5433 too: run one at a time)
-├── .npmrc                 The @open-waters-digital scope on GitHub Packages, token from NODE_AUTH_TOKEN
+├── .npmrc                 The @open-waters-digital scope on GitHub Packages. No token: pnpm 11 ignores it here
 ├── renovate.json          Organisation settings (renovate-config), then the contract package's rules
 ├── Dockerfile             Multi-stage, standalone runtime, non-root
 ├── .railway/railway.ts    Railway service config: pre-deploy migrations, health check. Applied by CLI
